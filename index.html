@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- OG / Social -->
+  <meta property="og:title" content="XV años — [NOMBRE]">
+  <meta property="og:description" content="¡Gracias por formar parte de este hermoso momento en mi vida!">
+  <meta property="og:image" content="img/meta.jpeg">
+  <meta property="og:url" content="[URL-DEL-SITIO]">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <!-- Fuentes -->
+  <link href="https://fonts.googleapis.com/css?family=Poppins:300,400,500,600,700" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css?family=Great+Vibes&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css?family=Libre+Caslon+Text:400,400i,700&display=swap" rel="stylesheet">
+
+  <!-- Iconos y librerías CSS -->
+  <link rel="stylesheet" href="css/open-iconic-bootstrap.min.css">
+  <link rel="stylesheet" href="css/animate.css">
+  <link rel="stylesheet" href="css/owl.carousel.min.css">
+  <link rel="stylesheet" href="css/owl.theme.default.min.css">
+  <link rel="stylesheet" href="css/magnific-popup.css">
+  <link rel="stylesheet" href="css/aos.css">
+  <link rel="stylesheet" href="css/ionicons.min.css">
+  <link rel="stylesheet" href="css/flaticon.css">
+  <link rel="stylesheet" href="css/icomoon.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <title>XV — [NOMBRE]</title>
+  <link rel="icon" href="./img/icono-rosa-pastel.ico">
+
+  <style>
+    /* =============================================
+       VARIABLES DE COLOR — edita solo aquí
+       ============================================= */
+    :root {
+      --color1: #4e5eea;
+      /* Color principal (azul) */
+      --color2: #a7aff4;
+      /* Color secundario */
+      --color3: #d3d7fa;
+      /* Acento claro */
+      --color4: #ffffff;
+      /* Blanco */
+      --color5: #4180ab;
+      --color6: #8ab3cf;
+      --color7: #bdd1de;
+      --color8: #e4ebf0;
+    }
+
+    /* =============================================
+       OVERLAY DE BIENVENIDA (activa el audio)
+       ============================================= */
+    #welcome-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 99999;
+      background: rgba(0, 0, 0, 0.82);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 1.5rem;
+      cursor: pointer;
+      animation: overlayFadeIn 0.6s ease;
+    }
+
+    @keyframes overlayFadeIn {
+      from {
+        opacity: 0;
+      }
+
+      to {
+        opacity: 1;
+      }
+    }
+
+    #welcome-overlay .overlay-icon {
+      font-size: 4rem;
+      color: #fff;
+      animation: pulse 1.8s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+
+      0%,
+      100% {
+        transform: scale(1);
+        opacity: 1;
+      }
+
+      50% {
+        transform: scale(1.15);
+        opacity: 0.75;
+      }
+    }
+
+    #welcome-overlay .overlay-title {
+      font-family: 'Great Vibes', cursive;
+      font-size: clamp(2rem, 6vw, 3.5rem);
+      color: #fff;
+      text-align: center;
+      margin: 0;
+      line-height: 1.2;
+    }
+
+    #welcome-overlay .overlay-hint {
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.95rem;
+      color: rgba(255, 255, 255, 0.7);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    #welcome-overlay.hide {
+      animation: overlayFadeOut 0.8s ease forwards;
+    }
+
+    @keyframes overlayFadeOut {
+      to {
+        opacity: 0;
+        pointer-events: none;
+      }
+    }
+
+    /* =============================================
+       TARJETA GIRATORIA
+       ============================================= */
+    .flip-card {
+      background: transparent;
+      width: 100%;
+      max-width: 400px;
+      perspective: 1200px;
+      margin: 0 auto 2em auto;
+    }
+
+    .flip-card,
+    .flip-card-front,
+    .flip-card-back,
+    .flip-card .img {
+      height: 600px;
+    }
+
+    .flip-card-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transition: transform 0.8s cubic-bezier(0.23, 1, 0.32, 1);
+      transform-style: preserve-3d;
+      cursor: pointer;
+    }
+
+    .flip-card.flipped .flip-card-inner {
+      transform: rotateY(180deg);
+    }
+
+    .flip-card-front,
+    .flip-card-back {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      border-radius: 1.5em;
+      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.1);
+      backface-visibility: hidden;
+      background: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .flip-card-front {
+      overflow: hidden;
+    }
+
+    .flip-card-back {
+      transform: rotateY(180deg);
+      padding: 2em 1em;
+    }
+
+    .flip-card .img {
+      width: 100%;
+      height: 100%;
+      border-radius: 1.5em;
+      background-size: cover;
+      background-position: center;
+    }
+
+    .flip-hint {
+      position: absolute;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(255, 255, 255, 0.88);
+      color: var(--color1);
+      padding: 8px 22px;
+      border-radius: 2em;
+      font-weight: 600;
+      font-size: 0.95em;
+      box-shadow: 0 2px 8px rgba(78, 94, 234, 0.1);
+      pointer-events: none;
+    }
+
+    .card-content .subheading {
+      color: #444;
+      font-weight: 500;
+      font-size: 1.05em;
+    }
+
+    .card-content h2 {
+      font-family: 'Great Vibes', cursive;
+      font-size: 2.8em;
+      color: var(--color1);
+      margin: 0.4em 0;
+    }
+
+    .card-content .time {
+      color: var(--color1);
+      font-size: 1.2em;
+      font-weight: 600;
+    }
+
+    /* =============================================
+       SECCIÓN GRACIAS
+       ============================================= */
+    .seccion-gracias {
+      background-image: url('img/background/font-flowers.jpeg');
+      background-size: cover;
+      background-position: center;
+      padding: 6rem 0;
+      text-align: center;
+    }
+
+    .seccion-gracias .mensaje-principal {
+      font-family: 'Poppins', sans-serif;
+      font-size: 1.5rem;
+      color: var(--color1);
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+      margin-bottom: 1.5rem;
+    }
+
+    .seccion-gracias .mensaje-firma {
+      font-family: 'Great Vibes', cursive;
+      font-size: 2.2rem;
+      color: var(--color1);
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+    }
+
+    .seccion-gracias .btn-confirmar {
+      margin-top: 1.5rem;
+      background: var(--color1);
+      color: #fff;
+      border: none;
+      padding: 0.75em 2.5em;
+      border-radius: 2em;
+      font-size: 1.1rem;
+      font-family: 'Poppins', sans-serif;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.2s;
+      text-decoration: none;
+      display: inline-block;
+    }
+
+    .seccion-gracias .btn-confirmar:hover {
+      background: var(--color2);
+      transform: scale(1.04);
+      color: #fff;
+      text-decoration: none;
+    }
+
+    /* =============================================
+       BADGES DE FAMILIA
+       ============================================= */
+    .timeline-badge.icon-family {
+      background: #fff;
+      border: 4px solid var(--color1);
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+      color: var(--color1);
+      box-shadow: 0 0 10px rgba(78, 94, 234, 0.2);
+    }
+
+    /* =============================================
+       COLOR ROSA PALO (texto encima de hero oscuro)
+       ============================================= */
+    .rosapalo {
+      color: #ffe3e8;
+    }
+
+    /* =============================================
+       ANIMACIÓN DE ENTRADA
+       ============================================= */
+    .animar-entrada {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.8s cubic-bezier(0.23, 1, 0.32, 1),
+        transform 0.8s cubic-bezier(0.23, 1, 0.32, 1);
+    }
+
+    .animar-entrada.mostrar {
+      opacity: 1;
+      transform: none;
+    }
+
+    /* =============================================
+       POPUP MAGNIFIC (fade)
+       ============================================= */
+    .mfp-fade.mfp-bg {
+      opacity: 0;
+      transition: opacity 0.3s ease-out;
+    }
+
+    .mfp-fade.mfp-bg.mfp-ready {
+      opacity: 0.8;
+    }
+
+    .mfp-fade.mfp-bg.mfp-removing {
+      opacity: 0;
+    }
+
+    .mfp-fade.mfp-wrap .mfp-content {
+      opacity: 0;
+      transform: scale(0.95);
+      transition: all 0.3s ease-out;
+    }
+
+    .mfp-fade.mfp-wrap.mfp-ready .mfp-content {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .mfp-fade.mfp-wrap.mfp-removing .mfp-content {
+      opacity: 0;
+      transform: scale(0.95);
+    }
+
+    @media (max-width: 600px) {
+
+      .flip-card,
+      .flip-card-front,
+      .flip-card-back,
+      .flip-card .img {
+        height: 420px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ============================================================
+       OVERLAY DE BIENVENIDA — primer toque activa el audio
+       ============================================================ -->
+  <div id="welcome-overlay" role="button" aria-label="Toca para entrar">
+    <div class="overlay-icon">
+      <span class="flaticon-rose-outline-variant-with-vines-and-leaves"></span>
+    </div>
+    <p class="overlay-title">¡Mis XV años!<br><span
+        style="font-size:0.65em; font-family:'Poppins',sans-serif; font-weight:300; letter-spacing:0.05em;">[NOMBRE
+        COMPLETO]</span></p>
+    <p class="overlay-hint">Toca para entrar ♪</p>
+  </div>
+
+  <!-- ============================================================
+       NAVBAR
+       ============================================================ -->
+  <nav class="navbar navbar-expand-lg navbar-dark ftco_navbar bg-dark ftco-navbar-light site-navbar-target"
+    id="ftco-navbar">
+    <div class="container">
+      <a class="navbar-brand">¡Mis XV!</a>
+      <button class="navbar-toggler js-fh5co-nav-toggle fh5co-nav-toggle" type="button" data-toggle="collapse"
+        data-target="#ftco-nav" aria-controls="ftco-nav" aria-expanded="false" aria-label="Abrir menú">
+        <span class="oi oi-menu"></span> Menú
+      </button>
+      <div class="collapse navbar-collapse" id="ftco-nav">
+        <ul class="navbar-nav nav ml-auto">
+          <li class="nav-item"><a href="#home-section" class="nav-link"><span>Inicio</span></a></li>
+          <li class="nav-item"><a href="#groom-bride-section" class="nav-link"><span>Ceremonia</span></a></li>
+          <li class="nav-item"><a href="#lovestory-section" class="nav-link"><span>¿Quién soy?</span></a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ============================================================
+       HERO — video de fondo + cuenta regresiva
+       ============================================================ -->
+  <section id="home-section" class="video-hero js-fullheight"
+    style="height:700px; background-image:url(img/background/prueba-1.jpg); background-size:cover; background-position:top center;"
+    data-stellar-background-ratio="0.5">
+    <div class="overlay"></div>
+
+    <!-- Video de YouTube en fondo (silenciado y en loop) -->
+    <a class="player"
+      data-property="{videoURL:'https://www.youtube.com/watch?v=KOAvBC7H-wE', containment:'#home-section', showControls:false, autoPlay:true, mute:true, startAt:0, opacity:1, loop:true, quality:'default', optimizeDisplay:true}">
+    </a>
+
+    <div class="container">
+      <div class="row js-fullheight justify-content-center d-flex align-items-center">
+        <div class="col-md-12">
+          <div class="text text-center">
+            <div class="icon">
+              <span class="flaticon-rose-outline-variant-with-vines-and-leaves"></span>
+            </div>
+            <span class="subheading">XV años</span>
+            <h1>[NOMBRE]</h1>
+            <!-- Cuenta regresiva — ajusta la fecha en main.js -->
+            <div id="timer" class="d-flex justify-content-center">
+              <div class="time" id="days"></div>
+              <div class="time pl-3" id="hours"></div>
+              <div class="time pl-3" id="minutes"></div>
+              <div class="time pl-3" id="seconds"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       TARJETA GIRATORIA — foto al frente, info del evento atrás
+       ============================================================ -->
+  <br>
+  <section class="ftco-section ftco-about ftco-no-pt ftco-no-pb" id="groom-bride-section">
+    <div class="container">
+      <div class="row justify-content-center">
+        <div class="col-md-8 d-flex justify-content-center">
+          <div class="flip-card" id="flipCard">
+            <div class="flip-card-inner">
+
+              <!-- Frente: foto de perfil -->
+              <div class="flip-card-front d-flex align-items-center justify-content-center">
+                <div class="img" style="background-image:url(./img/profile-[NOMBRE].jpeg);">
+                  <p class="flip-hint">👆 Toca para ver el evento</p>
+                </div>
+              </div>
+
+              <!-- Reverso: info del evento -->
+              <div class="flip-card-back d-flex align-items-center justify-content-center">
+                <div class="card-content text-center">
+                  <span class="subheading mb-3 d-block">
+                    Con la bendición de Dios y el amor de mi familia,<br>
+                    me siento muy feliz de llegar a este momento de mi vida, mis
+                  </span>
+                  <h2 class="rosapalo">XV años<br>[NOMBRE]</h2>
+                  <span class="icon flaticon-rose-variant-outline-with-vines" style="font-size:3em; color:#222;"></span>
+                  <p class="subheading mt-3">Acompáñame el</p>
+                  <!-- FECHA DEL EVENTO -->
+                  <p class="time mb-4"><span>[DÍA] | [MES] | [AÑO]</span></p>
+                </div>
+              </div>
+
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       ITINERARIO
+       ============================================================ -->
+  <section class="ftco-section ftco-about ftco-no-pt ftco-no-pb itinerario-section">
+    <div id="fh5co-event" class="fh5co-bg pb-3 mb-2">
+      <div class="container">
+        <div class="row">
+          <div class="col-md-12 text-center fh5co-heading animate-box">
+            <h2>Itinerario</h2>
+          </div>
+        </div>
+        <div class="row">
+
+          <!-- Misa / Acción de Gracias -->
+          <div class="col-md-6 col-sm-12 text-center mb-3">
+            <div class="event-wrap animate-box card h-100">
+              <h3 class="card-header text-center">
+                <img src="./img/background/iglesia.jpg" alt="Iglesia"
+                  style="width:45px; height:45px; border-radius:50%; margin-bottom:10px; object-fit:cover;"><br>
+                Acción de Gracias
+              </h3>
+              <div class="card-body d-flex flex-column">
+                <div class="event-col mb-2">
+                  <i class="icon-clock-o"></i>
+                  <!-- HORA MISA -->
+                  <span>[HORA MISA] hrs</span>
+                </div>
+                <p class="card-text flex-grow-1">
+                  <!-- NOMBRE Y DIRECCIÓN DE LA IGLESIA -->
+                  <strong>[NOMBRE DE LA IGLESIA]</strong><br><br>
+                  <em>[DIRECCIÓN COMPLETA]</em>
+                </p>
+                <div class="mt-3">
+                  <!-- ENLACE A GOOGLE MAPS DE LA IGLESIA -->
+                  <a href="[LINK GOOGLE MAPS IGLESIA]" target="_blank" rel="noopener">
+                    <button class="btn btn-primary">Ver Ubicación</button>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Recepción / Fiesta -->
+          <div class="col-md-6 col-sm-12 text-center mb-3">
+            <div class="event-wrap animate-box card h-100">
+              <h3 class="card-header text-center">
+                <img src="./img/background/baile.jpg" alt="Recepción"
+                  style="width:45px; height:45px; border-radius:50%; margin-bottom:10px; object-fit:cover;"><br>
+                Recepción
+              </h3>
+              <div class="card-body d-flex flex-column">
+                <div class="event-col mb-2">
+                  <i class="icon-clock-o"></i>
+                  <!-- HORA RECEPCIÓN -->
+                  <span>[HORA RECEPCIÓN] hrs</span>
+                </div>
+                <p class="card-text flex-grow-1">
+                  <!-- NOMBRE Y DIRECCIÓN DEL SALÓN -->
+                  <strong>[NOMBRE DEL SALÓN]</strong><br><br>
+                  <em>[DIRECCIÓN COMPLETA]</em>
+                </p>
+                <div class="mt-3">
+                  <!-- ENLACE A GOOGLE MAPS DEL SALÓN -->
+                  <a href="[LINK GOOGLE MAPS SALÓN]" target="_blank" rel="noopener">
+                    <button class="btn btn-primary">Ver Ubicación</button>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       PAPÁS Y PADRINOS
+       ============================================================ -->
+  <section class="ftco-section" id="lovestory-section">
+    <div class="container">
+      <div class="row justify-content-center pb-5">
+        <div class="col-md-12 text-center heading-section ftco-animate">
+          <h2 class="mb-3">Papás &amp; Padrinos</h2>
+        </div>
+      </div>
+      <div class="row">
+        <div class="col-md-12">
+          <ul class="timeline animate-box">
+
+            <!-- Mamá -->
+            <li class="animate-box">
+              <div class="timeline-badge icon-family">
+                <img src="./img/background/blueflower.png" alt="Mamá" style="width:50px; height:50px;">
+              </div>
+              <div class="timeline-panel ftco-animate text-md-right">
+                <div class="overlay"></div>
+                <div class="timeline-heading">
+                  <h3 class="timeline-title">Mamá</h3>
+                </div>
+                <div class="timeline-body">
+                  <!-- NOMBRE DE LA MAMÁ -->
+                  <p>[Nombre de la mamá]</p>
+                </div>
+              </div>
+            </li>
+
+            <!-- Papá -->
+            <li class="timeline-inverted animate-box">
+              <div class="timeline-badge icon-family">
+                <img src="./img/background/corbataazul.png" alt="Papá" style="width:50px; height:50px;">
+              </div>
+              <div class="timeline-panel ftco-animate">
+                <div class="overlay overlay-2"></div>
+                <div class="timeline-heading">
+                  <h3 class="timeline-title">Papá</h3>
+                </div>
+                <div class="timeline-body">
+                  <!-- NOMBRE DEL PAPÁ -->
+                  <p>[Nombre del papá]</p>
+                </div>
+              </div>
+            </li>
+
+            <!-- Madrina -->
+            <li class="animate-box">
+              <div class="timeline-badge icon-family">
+                <img src="./img/background/flromorada.png" alt="Madrina" style="width:50px; height:50px;">
+              </div>
+              <div class="timeline-panel ftco-animate text-md-right">
+                <div class="overlay"></div>
+                <div class="timeline-heading">
+                  <h3 class="timeline-title">Madrina</h3>
+                </div>
+                <div class="timeline-body">
+                  <!-- NOMBRE DE LA MADRINA -->
+                  <p>[Nombre de la madrina]</p>
+                </div>
+              </div>
+            </li>
+
+            <!-- Padrino -->
+            <li class="timeline-inverted animate-box">
+              <div class="timeline-badge icon-family">
+                <img src="./img/background/corbatamorada.png" alt="Padrino" style="width:50px; height:50px;">
+              </div>
+              <div class="timeline-panel ftco-animate">
+                <div class="overlay overlay-2"></div>
+                <div class="timeline-heading">
+                  <h3 class="timeline-title">Padrino</h3>
+                </div>
+                <div class="timeline-body">
+                  <!-- NOMBRE DEL PADRINO -->
+                  <p>[Nombre del padrino]</p>
+                </div>
+              </div>
+            </li>
+
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       GALERÍA — agrega o quita fotos aquí
+       ============================================================ -->
+  <section id="lovestory" class="ftco-section ftco-about ftco-no-pt ftco-no-pb">
+    <br>
+    <div class="container">
+      <div class="row">
+        <div class="col-md-12 text-center fh5co-heading animate-box">
+          <h2 id="galery-h2">📷 Galería 📷</h2>
+        </div>
+        <div class="col-md-12">
+          <ul id="fh5co-gallery-list">
+            <!-- Repite tantos <li> como fotos quieras, cambia el nombre del archivo -->
+            <li class="one-third animate-box animar-entrada" style="background-image:url(./img/galeria/foto1.jpeg);">
+              <a href="./img/galeria/foto1.jpeg" class="popup-image"></a>
+            </li>
+            <li class="one-third animate-box animar-entrada" style="background-image:url(./img/galeria/foto2.jpeg);">
+              <a href="./img/galeria/foto2.jpeg" class="popup-image"></a>
+            </li>
+            <li class="one-third animate-box animar-entrada" style="background-image:url(./img/galeria/foto3.jpeg);">
+              <a href="./img/galeria/foto3.jpeg" class="popup-image"></a>
+            </li>
+            <li class="one-third animate-box animar-entrada" style="background-image:url(./img/galeria/foto4.jpeg);">
+              <a href="./img/galeria/foto4.jpeg" class="popup-image"></a>
+            </li>
+            <li class="one-third animate-box animar-entrada" style="background-image:url(./img/galeria/foto5.jpeg);">
+              <a href="./img/galeria/foto5.jpeg" class="popup-image"></a>
+            </li>
+            <li class="one-third animate-box animar-entrada" style="background-image:url(./img/galeria/foto6.jpeg);">
+              <a href="./img/galeria/foto6.jpeg" class="popup-image"></a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       SECCIÓN GRACIAS + CONFIRMACIÓN
+       ============================================================ -->
+  <section class="ftco-section ftco-no-pt ftco-no-pb seccion-gracias">
+    <div class="container">
+      <div class="row justify-content-center">
+        <div class="col-md-10 heading-section ftco-animate text-center">
+          <p class="mensaje-principal">
+            ¡Gracias por formar parte de este hermoso momento de mi vida!
+          </p>
+          <p class="mensaje-firma">
+            Con cariño,<br>[NOMBRE]
+          </p>
+          <!-- ENLACE DE CONFIRMACIÓN — puede ser un formulario de Google Forms, WhatsApp, etc. -->
+          <a href="[LINK DE CONFIRMACIÓN]" target="_blank" rel="noopener" class="btn-confirmar">
+            Confirmar Asistencia
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       SCRIPTS
+       ============================================================ -->
+  <script src="js/jquery.min.js"></script>
+  <script src="js/jquery-migrate-3.0.1.min.js"></script>
+  <script src="js/popper.min.js"></script>
+  <script src="js/bootstrap.min.js"></script>
+  <script src="js/jquery.easing.1.3.js"></script>
+  <script src="js/jquery.waypoints.min.js"></script>
+  <script src="js/jquery.stellar.min.js"></script>
+  <script src="js/owl.carousel.min.js"></script>
+  <script src="js/jquery.magnific-popup.min.js"></script>
+  <script src="js/aos.js"></script>
+  <script src="js/jquery.animateNumber.min.js"></script>
+  <script src="js/jquery.mb.YTPlayer.min.js"></script>
+  <script src="js/scrollax.min.js"></script>
+  <script src="https://maps.googleapis.com/maps/api/js?key=[TU-API-KEY-GOOGLE-MAPS]&sensor=false"></script>
+  <script src="js/google-map.js"></script>
+  <script src="js/main.js"></script>
+
+  <!-- Audio de fondo -->
+  <audio id="audio-xv" src="./media/landslide.mp3" preload="auto" loop></audio>
+
+</body>
+
+</html>
